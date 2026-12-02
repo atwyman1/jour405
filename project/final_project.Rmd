@@ -65,7 +65,7 @@ IMDB_filtered |>
   ggplot() +
   geom_point(aes(x=runtimeMinutes, y=averageRating)) +
   geom_smooth(aes(x=runtimeMinutes, y=averageRating), method="lm") +
-  labs(x = "Average Rating", y = "Movie Runtime, Minutes",
+  labs(x = "Movie Runtime, Minutes", y = "Average Rating",
        title = "Movie Rating vs. Movie Runtime, 2024-26 Films")
 ```
 This is a much clearer scatterplot than before. I can see that there is still a positive relationship between movie runtime and audience rating, but it is very, very slight. There does not seem to be much correlation at all, as all of the datapoints are clumped together in a circle, rather than a clean diagonal line. The slope of the fit line is also very small. 
@@ -76,7 +76,7 @@ This is a much clearer scatterplot than before. I can see that there is still a 
 IMDB_filtered |> summarize(correlation = cor(averageRating, runtimeMinutes, method="pearson"))
 ```
 
-This correlation coefficient, 0.24, matches up with what I gathered from the earlier scatterplot. There is a weak positive correlation between movie runtime and audience rating, as 0.24 is much closer to 0, or no correlation, than 1 or -1, or perfect correlation. Based on these findings, I am not confident that I can reject my null hypothesis, which in this case would be that there is no meaningful relationship between movie runtime and audience rating.
+This correlation coefficient, 0.24, matches up with what I gathered from the earlier scatterplot. There is a weak positive correlation between movie runtime and audience rating, as 0.24 is much closer to 0, or no correlation, than 1 or -1, or perfect correlation. However, in order to determine whether or not I can reject my null hypothesis, I still need to examine this model's p-value.
 
 
 # Simple regression analysis
@@ -89,7 +89,7 @@ The p-value is less than 0.05, which actually means I can reject the null hypoth
 
 The multiple R-squared value is 0.058, meaning that knowing a movie's runtime explains about 5.8% of the variation in expected audience rating. The rest of the variation (most of it in this case) is due to the influence of other factors, potentially things like movie genre, cast, director, etc.
 
-The coefficient value is 0.012. Because this value is positive, it means that as runtimes increase, so movie ratings. However, this value is still extremely small. It tells me that when a movie's runtime increases by 1 minute, its expected audience rating only goes up 0.012%.
+The coefficient value is 0.012. Because this value is positive, it means that as runtimes increase, so movie ratings. However, this value is still extremely small. It tells me that when a movie's runtime increases by 10 minute, its expected audience rating only goes up about 0.012 points.
 
 # Possible tests
 
